@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#571a9b"/>
+      <stop offset=".35" stop-color="#bd2a83"/>
+      <stop offset=".69" stop-color="#ff5b4c"/>
+      <stop offset="1" stop-color="#f2a04e"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="32" cy="40" r="19" fill="#ffca67" opacity=".9"/>
+    <path d="M-6 60 Q32 44 70 58 V70 H-6Z" fill="#2e124b" opacity=".85"/>
+    <!-- E: solid cream with a plum drop shadow -->
+    <path transform="translate(0 2.5)" fill="#6d174c" d="M7 12h20v7.5H15.5v6.5h10v7.5h-10v6.5H27V48H7z"/>
+    <path fill="#ffdf9d" d="M7 12h20v7.5H15.5v6.5h10v7.5h-10v6.5H27V48H7z"/>
+    <!-- Z: outlined -->
+    <path fill="none" stroke="#ffcb86" stroke-width="3.2" stroke-linejoin="round" d="M35 13.6h21v6.8L45.6 40.6H56v6.8H35v-6.8l10.4-20.2H35z"/>
+  </g>
+</svg>

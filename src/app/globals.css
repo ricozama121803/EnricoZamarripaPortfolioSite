@@ -4,8 +4,8 @@
 
 html {
   scroll-behavior: smooth;
-  /* a little breathing room above a section when you jump to it */
-  scroll-padding-top: 1.5rem;
+  /* room for the fixed top bar when you jump to a section */
+  scroll-padding-top: 5rem;
 }
 
 html,
@@ -14,13 +14,37 @@ body {
 }
 
 body {
-  /* deep blue-black night sky behind the starfield */
-  background: #05070f;
+  background: #080808;
 }
 
 ::selection {
-  background: rgba(27, 154, 243, 0.4);
+  background: rgba(245, 62, 131, 0.45);
   color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd15a;
+  outline-offset: 4px;
+}
+
+@layer components {
+  /* small uppercase condensed label used for eyebrows, chips and buttons */
+  .label {
+    @apply font-display text-[0.78rem] font-bold uppercase leading-none tracking-[0.14em];
+  }
+  /* the giant poster headline */
+  .poster {
+    @apply font-display font-black uppercase leading-[0.78] tracking-[-0.05em];
+  }
+  .pill {
+    @apply label inline-flex items-center gap-2.5 rounded-full border px-[1.1rem] py-3 transition-colors duration-200;
+  }
+}
+
+/* film grain over the gradient sections */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
 }
 
 @media (prefers-reduced-motion: reduce) {

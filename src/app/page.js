@@ -6,11 +6,6 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import SectionJump from "./components/SectionJump";
 
-// the thin line between sections
-const Divider = () => (
-  <div className="mx-auto max-w-6xl px-4 sm:px-6"><hr className="border-white/15" /></div>
-);
-
 export default function Home() {
   return (
     <>
@@ -18,11 +13,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Divider />
         <Projects />
-        <Divider />
         <Skills />
-        <Divider />
         <Contact />
       </main>
       <SectionJump />

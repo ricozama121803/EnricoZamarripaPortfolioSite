@@ -13,7 +13,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       backgroundImage: {
@@ -28,6 +28,7 @@ module.exports = {
         },
         "spin-slow": { to: { transform: "rotate(360deg)" } },
         aurora: { from: { backgroundPosition: "50% 50%, 50% 50%" }, to: { backgroundPosition: "350% 50%, 350% 50%" } },
+        drift: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         "pulse-dot": {
           "0%, 100%": { opacity: "1", transform: "scale(1)" },
           "50%": { opacity: "0.4", transform: "scale(0.7)" },
@@ -38,6 +39,7 @@ module.exports = {
         aurora: "aurora 60s linear infinite",
         "spin-slow": "spin-slow 4s linear infinite",
         "spin-slower": "spin-slow 9s linear infinite reverse",
+        drift: "drift 40s linear infinite",
         "pulse-dot": "pulse-dot 1.6s ease-in-out infinite",
       },
     },
@@ -53,6 +55,17 @@ module.exports = {
         700: "#1269D8",
         900: "#174AA1",
       },
+      // sunset palette (from the Portfolio Redesign mock)
+      cream: "#f4e9d8",
+      peach: "#ffce9d",
+      sand: "#ffe3ac",
+      sun: "#ffca67",
+      coral: "#ff633f",
+      rose: "#f53e83",
+      grape: "#6b27d9",
+      lilac: "#d1a4ff",
+      orchid: "#f6c5ff",
+      dusk: { 950: "#080808", 900: "#100c13", 800: "#151118", 700: "#1d1722", 600: "#332c36", 500: "#4d4551", 400: "#746a7b", 300: "#9b909f", 200: "#bdb5c0" },
       // jet-black surfaces
       ink: {
         950: "#000000",

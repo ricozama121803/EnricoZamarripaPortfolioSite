@@ -8,18 +8,21 @@ const LINKS = [
   ["Contact", "#contact"],
 ];
 
+// A frosted bar pinned across the top: the sunset shows through it as you scroll.
 export default function Navbar() {
   return (
-    <nav className="absolute inset-x-0 top-0 z-40 border-b border-white/5">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
-        <a href="#top" aria-label="Enrico Zamarripa, back to top" className="flex items-center gap-3">
-          <Image src="/images/ez-logo.png" alt="" width={44} height={44} priority className="h-9 w-9 rounded-full sm:h-10 sm:w-10" />
-          <span className="hidden text-sm font-semibold tracking-tight text-neutral-100 sm:block">Enrico Zamarripa</span>
+    <nav className="fixed inset-x-0 top-0 z-40 border-y border-white/10 bg-dusk-950/70 backdrop-blur-xl sm:top-3">
+      <div className="mx-auto flex h-16 max-w-[1540px] items-center justify-between px-[max(18px,4vw)] sm:h-[72px]">
+        <a href="#top" aria-label="Enrico Zamarripa, back to top" className="group flex items-center gap-3">
+          <Image src="/images/self.jpeg" alt="" width={100} height={100} priority
+            className="h-10 w-10 rounded-full object-cover ring-2 ring-peach/80 ring-offset-2 ring-offset-dusk-950 transition-transform duration-300 group-hover:scale-105" />
+          <span className="label hidden text-white sm:block">Enrico Zamarripa</span>
         </a>
-        <ul className="flex items-center gap-1 text-sm">
+        <ul className="flex items-center gap-5 sm:gap-[clamp(28px,4vw,64px)]">
           {LINKS.map(([label, href]) => (
             <li key={href}>
-              <a href={href} className="rounded-full px-3 py-2 text-neutral-400 transition-colors hover:bg-white/5 hover:text-white sm:px-4">
+              <a href={href}
+                className="label relative text-white/80 transition-colors after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-0 after:bg-white after:transition-all after:duration-200 hover:text-white hover:after:w-full">
                 {label}
               </a>
             </li>

@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 // The page backdrop: twinkling stars (a few tinted, a few bright with a glow) and the odd shooting star, on one
 // fixed canvas behind everything. Drawn at 30fps, paused while the tab is hidden, and still for reduced motion.
-const TINTS = ["214,243,255", "214,243,255", "255,255,255", "84,202,235", "160,170,255"];
+const TINTS = ["244,233,216", "255,255,255", "255,255,255", "255,206,157", "209,164,255"];
 const FRAME = 1000 / 30;
 
 export default function Starfield() {
@@ -61,7 +61,7 @@ export default function Starfield() {
         const n = Math.hypot(sh.vx, sh.vy), tx = sh.x - (sh.vx / n) * sh.len, ty = sh.y - (sh.vy / n) * sh.len;
         const fade = Math.min(1, sh.life * 4) * Math.max(0, 1 - sh.life / 1.4);
         const g = ctx.createLinearGradient(tx, ty, sh.x, sh.y);
-        g.addColorStop(0, "rgba(27,154,243,0)");
+        g.addColorStop(0, "rgba(245,62,131,0)");
         g.addColorStop(1, `rgba(255,255,255,${fade})`);
         ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(sh.x, sh.y); ctx.stroke();
@@ -100,7 +100,7 @@ export default function Starfield() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
       {/* two soft nebula glows: static gradients, no animation cost */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_15%,rgba(27,154,243,0.14),transparent_70%),radial-gradient(ellipse_50%_45%_at_10%_75%,rgba(123,140,255,0.10),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_15%,rgba(107,39,217,0.16),transparent_70%),radial-gradient(ellipse_50%_45%_at_10%_75%,rgba(245,62,131,0.09),transparent_70%)]" />
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
     </div>
   );

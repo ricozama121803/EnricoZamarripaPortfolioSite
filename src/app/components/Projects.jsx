@@ -1,9 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { IconBarrierBlock, IconBrandGithub, IconDownload, IconExternalLink, IconTerminal2 } from "@tabler/icons-react";
+import { IconArrowUpRight, IconBarrierBlock, IconBrandGithub, IconDownload, IconExternalLink, IconTerminal2 } from "@tabler/icons-react";
 import { projectsData, projectGroups } from "../data/projects";
 import SkillLogo from "./SkillLogo";
+import { Layer, ParallaxSection } from "./Parallax";
 
 const CATEGORIES = ["All", "Web", "CLI", "Games", "Extensions"];
 
@@ -36,8 +37,7 @@ function buildList() {
   return [...loose, ...groups].sort(byRank);
 }
 
-const action =
-  "inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium text-neutral-300 transition hover:border-white/25 hover:bg-white/5 hover:text-white";
+const action = "pill border-dusk-500 text-white hover:border-orchid hover:bg-orchid hover:text-dusk-950";
 
 // deployed somewhere real, not just a link back to the repo
 const isLive = (p) => !p.notLive && Boolean(p.previewUrl) && p.previewUrl !== p.gitUrl;
@@ -45,34 +45,41 @@ const isLive = (p) => !p.notLive && Boolean(p.previewUrl) && p.previewUrl !== p.
 function Links({ gitUrl, previewUrl, downloadUrl, notLive }) {
   const live = isLive({ gitUrl, previewUrl, notLive });
   return (
-    <div className="mt-5 flex flex-wrap gap-2">
-      <a href={gitUrl} target="_blank" rel="noopener noreferrer" className={action}><IconBrandGithub size={14} /> Code</a>
-      {live && <a href={previewUrl} target="_blank" rel="noopener noreferrer" className={action}><IconExternalLink size={14} /> Live</a>}
-      {downloadUrl && <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className={action}><IconDownload size={14} /> Download</a>}
+    <div className="mt-auto flex flex-wrap gap-2.5 pt-7">
+      <a href={gitUrl} target="_blank" rel="noopener noreferrer" className={action}><IconBrandGithub size={15} /> Code <IconArrowUpRight size={14} /></a>
+      {live && <a href={previewUrl} target="_blank" rel="noopener noreferrer" className={action}><IconExternalLink size={15} /> Live <IconArrowUpRight size={14} /></a>}
+      {downloadUrl && <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className={action}><IconDownload size={15} /> Download</a>}
     </div>
   );
 }
 
-const IMAGE_SIZES = "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw";
+const IMAGE_SIZES = "(min-width: 1280px) 500px, (min-width: 768px) 50vw, 100vw";
+const badge = "label absolute top-5 inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.68rem] shadow";
 
 function Card({ item }) {
   const group = Boolean(item.members);
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f1c]/90 transition-colors hover:border-white/20">
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-neutral-900">
+    <ParallaxSection as="article"
+      className="group flex h-full flex-col overflow-hidden border border-dusk-600 bg-dusk-800 transition duration-200 hover:-translate-y-1.5 hover:border-[#aa82b8]">
+      <div className="relative aspect-[16/11] overflow-hidden bg-dusk-700">
         {group ? (
           <div className="grid h-full grid-cols-3 grid-rows-2 gap-px">
             {item.members.slice(0, 6).map((m) => (
-              <div key={m.id} className="relative">
-                <Image src={m.image} alt="" fill sizes="(min-width: 1024px) 120px, 33vw" className="object-cover" />
+              <div key={m.id} className="relative overflow-hidden">
+                <Image src={m.image} alt="" fill sizes="(min-width: 1280px) 170px, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
             ))}
           </div>
         ) : (
-          <Image src={item.image} alt={`${item.title} screenshot`} fill sizes={IMAGE_SIZES} className="object-cover object-top" />
+          // the screenshot is taller than its window and drifts against the scroll
+          <Layer speed={50} className="absolute -inset-y-[8%] inset-x-0">
+            <Image src={item.image} alt={`${item.title} screenshot`} fill sizes={IMAGE_SIZES}
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+          </Layer>
         )}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,9,15,0.8))]" />
         {item.inProgress && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-950 shadow">
+          <span className={`${badge} left-5 bg-amber-400 text-amber-950`}>
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-amber-900/60" />
               <span className="relative h-2 w-2 rounded-full bg-amber-900" />
@@ -81,14 +88,14 @@ function Card({ item }) {
           </span>
         )}
         {item.underConstruction && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-orange-950 shadow">
+          <span className={`${badge} left-5 bg-orange-500 text-orange-950`}>
             <IconBarrierBlock size={14} stroke={2.2} />
             Under construction
           </span>
         )}
         {isLive(item) && (
           <a href={item.previewUrl} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} is live: open it`}
-            className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/60 bg-[#05070f] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-emerald-300 shadow transition hover:border-emerald-300 hover:text-emerald-200">
+            className={`${badge} right-5 border border-emerald-400/70 bg-dusk-950/80 text-emerald-300 backdrop-blur transition hover:border-emerald-300 hover:text-emerald-200`}>
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
               <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
@@ -96,30 +103,32 @@ function Card({ item }) {
             Live
           </a>
         )}
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
+        <div className="absolute bottom-5 left-5 flex flex-wrap items-center gap-2">
           {item.tag.map((t) => (
-            <span key={t} className="inline-flex items-center gap-1 rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-neutral-400">
-              {t === "CLI" && <IconTerminal2 size={13} className="text-electric-300" aria-hidden="true" />}
+            <span key={t} className="label inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-dusk-950/30 px-3.5 py-2 text-[0.68rem] text-white backdrop-blur-sm">
+              {t === "CLI" && <IconTerminal2 size={13} aria-hidden="true" />}
               {t}
             </span>
           ))}
-          {group && <span className="text-[11px] text-neutral-500">{item.members.length} games</span>}
+          {group && <span className="label text-[0.68rem] text-white/80">{item.members.length} games</span>}
         </div>
-        <h3 className="text-lg font-semibold tracking-tight text-neutral-100">{item.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-400">{item.description}</p>
-        {group && <p className="mt-3 text-xs text-neutral-500">{item.members.map((m) => m.title).join(" · ")}</p>}
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="poster text-[clamp(2.2rem,3.2vw,3.2rem)] leading-[0.85] text-orchid">{item.title}</h3>
+        <p className="mt-4 text-[0.92rem] leading-[1.75] text-dusk-200">{item.description}</p>
+        {group && <p className="label mt-4 text-[0.68rem] leading-relaxed text-dusk-300">{item.members.map((m) => m.title).join(" · ")}</p>}
         {item.tech?.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
             {item.tech.slice(0, 6).map((t) => (
-              <span key={t} title={t}><SkillLogo name={t} className="h-5 w-5" /></span>
+              <span key={t} title={t} className="grid h-9 w-9 place-items-center rounded-full border border-dusk-600 bg-dusk-700/60">
+                <SkillLogo name={t} className="h-[18px] w-[18px]" />
+              </span>
             ))}
           </div>
         )}
         <Links gitUrl={item.gitUrl} previewUrl={item.previewUrl} downloadUrl={item.downloadUrl} notLive={item.notLive} />
       </div>
-    </article>
+    </ParallaxSection>
   );
 }
 
@@ -139,28 +148,32 @@ export default function Projects() {
   const count = (c) => (c === "All" ? all.length : projectsData.filter((p) => p.tag.includes(c)).length);
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Projects</h2>
-      <div role="group" aria-label="Filter projects" className="mt-6 flex flex-wrap gap-2">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c} type="button" onClick={() => setCategory(c)} aria-pressed={category === c}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
-              category === c ? "border-electric-300 bg-electric-300/15 text-white" : "border-white/10 text-neutral-400 hover:border-white/25 hover:text-white"
-            }`}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              {c === "CLI" && <IconTerminal2 size={15} aria-hidden="true" />}
-              {c} <span className="text-neutral-500">{count(c)}</span>
-            </span>
-          </button>
-        ))}
+    <ParallaxSection id="projects" className="relative overflow-hidden px-[18px] pb-24 pt-20 sm:px-[5vw] sm:pb-28 sm:pt-32">
+      <div className="mx-auto max-w-[1540px]">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <Layer x={-120}>
+            <h2 className="poster text-[25vw] leading-[0.72] tracking-[-0.06em] text-white sm:text-[clamp(5.2rem,11vw,11rem)]">Projects</h2>
+          </Layer>
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2 lg:justify-end">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c} type="button" onClick={() => setCategory(c)} aria-pressed={category === c}
+                className={`pill ${
+                  category === c ? "border-lilac bg-lilac text-dusk-950" : "border-dusk-500 text-white/80 hover:border-lilac hover:text-white"
+                }`}
+              >
+                {c === "CLI" && <IconTerminal2 size={15} aria-hidden="true" />}
+                {c} <span className={category === c ? "text-dusk-950/60" : "text-lilac"}>{count(c)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <ul className="mt-12 grid gap-6 sm:mt-16 md:grid-cols-2 xl:grid-cols-3">
+          {shown.map((item) => (
+            <li key={item.key}><Card item={item} /></li>
+          ))}
+        </ul>
       </div>
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((item) => (
-          <li key={item.key}><Card item={item} /></li>
-        ))}
-      </ul>
-    </section>
+    </ParallaxSection>
   );
 }

@@ -46,11 +46,11 @@ export default function SectionJump() {
       }`}
     >
       {open && (
-        <ul id="section-jump" className="w-44 overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f1c] py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+        <ul id="section-jump" className="w-44 overflow-hidden rounded-2xl border border-white/15 bg-dusk-900/85 py-1.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
           {SECTIONS.map(([label, href]) => (
             <li key={href}>
               <a href={href} onClick={() => setOpen(false)}
-                className="flex items-center justify-between px-4 py-2.5 text-sm text-neutral-300 transition-colors hover:bg-white/5 hover:text-white">
+                className="label flex items-center justify-between px-4 py-3 text-white/80 transition-colors hover:bg-white/5 hover:text-white">
                 {label}
                 {href === "#top" && <IconArrowUp size={15} className="text-neutral-500" />}
               </a>
@@ -61,7 +61,7 @@ export default function SectionJump() {
       <button
         type="button" onClick={() => setOpen((o) => !o)} tabIndex={shown ? 0 : -1}
         aria-label={open ? "Close section menu" : "Jump to a section"} aria-expanded={open} aria-controls="section-jump"
-        className="grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-[#0b0f1c] text-neutral-200 shadow-[0_8px_30px_rgba(0,0,0,0.5),0_0_24px_-6px_rgba(27,154,243,0.6)] transition hover:border-electric-300 hover:text-white"
+        className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-dusk-900/80 text-white shadow-[0_8px_30px_rgba(0,0,0,0.5),0_0_24px_-6px_rgba(245,62,131,0.6)] backdrop-blur-xl transition hover:border-peach hover:bg-peach hover:text-dusk-950 hover:text-white"
       >
         {open ? <IconX size={20} /> : <IconListDetails size={20} />}
       </button>
